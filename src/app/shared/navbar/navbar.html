@@ -1,0 +1,325 @@
+
+<header class="navbar">
+
+  <div class="navbar-container">
+
+    <!-- BRAND -->
+    <a
+      routerLink="/home"
+      class="brand"
+      (click)="closeMenu()">
+
+      <span class="brand-icon">S</span>
+
+      <span>
+        Shop<span class="brand-blue">Sphere</span>
+      </span>
+
+    </a>
+
+
+    <!-- MOBILE MENU -->
+    <button
+      type="button"
+      class="menu-btn"
+      (click)="menuOpen = !menuOpen"
+      [attr.aria-expanded]="menuOpen"
+      aria-label="Toggle navigation">
+
+      {{ menuOpen ? '✕' : '☰' }}
+
+    </button>
+
+
+    <!-- NAVIGATION -->
+    <nav class="nav-links" [class.open]="menuOpen">
+
+      <!-- HOME -->
+      <a
+        routerLink="/home"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="closeMenu()">
+
+        <span class="nav-icon">⌂</span>
+        Home
+
+      </a>
+
+
+      <!-- PRODUCTS -->
+      <a
+        routerLink="/products"
+        routerLinkActive="active"
+        (click)="closeMenu()">
+
+        <span class="nav-icon">▦</span>
+        Products
+
+      </a>
+
+
+      <!-- CUSTOMER CART -->
+      <a
+        *ngIf="auth.isLoggedIn()"
+        routerLink="/cart"
+        routerLinkActive="active"
+        (click)="closeMenu()"
+        class="cart-link">
+
+        <span class="nav-icon">🛒</span>
+        Cart
+
+        <span
+          class="cart-badge"
+          *ngIf="(cartCount$ | async) as count"
+          [hidden]="count === 0">
+
+          {{ count }}
+
+        </span>
+
+      </a>
+
+
+      <!-- CUSTOMER ORDERS -->
+      <a
+        *ngIf="auth.isLoggedIn() && !auth.isAdmin()"
+        routerLink="/orders"
+        routerLinkActive="active"
+        (click)="closeMenu()">
+
+        <span class="nav-icon">▤</span>
+        My Orders
+
+      </a>
+
+
+      <!-- CUSTOMER PROFILE -->
+      <a
+        *ngIf="auth.isLoggedIn() && !auth.isAdmin()"
+        routerLink="/profile"
+        routerLinkActive="active"
+        (click)="closeMenu()">
+
+        <span class="nav-icon">♙</span>
+        Profile
+
+      </a>
+
+
+      <!-- ADMIN DASHBOARD -->
+      <a
+        *ngIf="auth.isAdmin()"
+        routerLink="/admin/dashboard"
+        routerLinkActive="active"
+        (click)="closeMenu()">
+
+        <span class="nav-icon">◈</span>
+        Admin Dashboard
+
+      </a>
+
+
+      <!-- ADMIN NOTIFICATIONS -->
+      <div
+        class="notification-wrapper"
+        *ngIf="auth.isAdmin()">
+
+        <button
+          type="button"
+          class="notification-btn"
+          (click)="toggleNotifications()"
+          [attr.aria-expanded]="notificationOpen"
+          aria-label="Notifications">
+
+          <span class="bell-icon">♧</span>
+
+          <span>Notifications</span>
+
+          <span
+            class="notification-badge"
+            *ngIf="unreadCount > 0">
+
+            {{ unreadCount > 99 ? '99+' : unreadCount }}
+
+          </span>
+
+        </button>
+
+
+        <!-- NOTIFICATION DROPDOWN -->
+        <div
+          class="notification-dropdown"
+          *ngIf="notificationOpen">
+
+
+          <!-- HEADER -->
+          <div class="notification-header">
+
+            <div>
+              <h3>Notifications</h3>
+
+              <small>
+                {{ unreadCount }} unread notifications
+              </small>
+            </div>
+
+            <button
+              type="button"
+              class="mark-all-btn"
+              (click)="markAllAsRead()"
+              [disabled]="unreadCount === 0 || markingAll">
+
+              {{ markingAll ? 'Saving...' : 'Mark all read' }}
+
+            </button>
+
+          </div>
+
+
+          <!-- LOADING -->
+          <div
+            class="notification-loading"
+            *ngIf="notificationLoading">
+
+            <span class="notification-spinner"></span>
+
+            <p>Loading notifications...</p>
+
+          </div>
+
+
+          <!-- ERROR -->
+          <div
+            class="notification-error"
+            *ngIf="notificationError && !notificationLoading">
+
+            <span>!</span>
+
+            <strong>Unable to load notifications</strong>
+
+            <small>
+              Please check your API connection.
+              Notifications will retry automatically.
+            </small>
+
+          </div>
+
+
+          <!-- NOTIFICATION LIST -->
+          <div
+            class="notification-list"
+            *ngIf="!notificationLoading && !notificationError">
+
+            <button
+              type="button"
+              class="notification-item"
+              *ngFor="let notification of notifications"
+              [class.unread]="!notification.isRead"
+              (click)="openNotification(notification)">
+
+              <span class="notification-icon">
+                🛍
+              </span>
+
+              <span class="notification-content">
+
+                <strong>
+                  {{ notification.title }}
+                </strong>
+
+                <span>
+                  {{ notification.message }}
+                </span>
+
+                <small>
+                  {{ notification.createdAt | date:'medium' }}
+                </small>
+
+              </span>
+
+              <span
+                class="unread-dot"
+                *ngIf="!notification.isRead">
+              </span>
+
+            </button>
+
+
+            <!-- EMPTY -->
+            <div
+              class="empty-notifications"
+              *ngIf="notifications.length === 0">
+
+              <span>♧</span>
+
+              <strong>No notifications yet</strong>
+
+              <small>
+                New customer orders will appear here.
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <!-- FOOTER -->
+          <div class="notification-footer">
+
+            <a
+              routerLink="/admin/orders"
+              (click)="closeMenu()">
+
+              View All Orders →
+
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- GUEST BUTTONS -->
+      <ng-container *ngIf="!auth.isLoggedIn()">
+
+        <a
+          routerLink="/login"
+          class="sign-in"
+          (click)="closeMenu()">
+
+          Sign In
+
+        </a>
+
+        <a
+          routerLink="/register"
+          class="register-btn"
+          (click)="closeMenu()">
+
+          Get Started
+
+        </a>
+
+      </ng-container>
+
+
+      <!-- LOGOUT -->
+      <button
+        type="button"
+        *ngIf="auth.isLoggedIn()"
+        class="logout-btn"
+        (click)="logout()">
+
+        Logout →
+
+      </button>
+
+    </nav>
+
+  </div>
+
+</header>

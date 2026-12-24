@@ -1,0 +1,318 @@
+
+<div class="admin-layout">
+
+  <app-sidebar></app-sidebar>
+
+  <main>
+
+    <header class="heading">
+      <div>
+        <span class="eyebrow">SHOPSPHERE / MANAGEMENT</span>
+        <h1>Orders Management</h1>
+        <p>Monitor customer orders and manage their delivery status.</p>
+      </div>
+
+      <button
+        class="refresh-btn"
+        (click)="load()"
+        [disabled]="loading">
+        ↻ {{ loading ? 'Loading...' : 'Refresh Orders' }}
+      </button>
+    </header>
+
+    <!-- STATISTICS -->
+    <section class="stats">
+
+      <article class="stat-card">
+        <span class="stat-icon">▤</span>
+        <p>Total Orders</p>
+        <h2>{{ totalOrders }}</h2>
+        <small>All customer orders</small>
+      </article>
+
+      <article class="stat-card pending-card">
+        <span class="stat-icon">◷</span>
+        <p>Pending Orders</p>
+        <h2>{{ pendingCount }}</h2>
+        <small>Waiting for processing</small>
+      </article>
+
+      <article class="stat-card processing-card">
+        <span class="stat-icon">↻</span>
+        <p>Processing</p>
+        <h2>{{ processingCount }}</h2>
+        <small>Orders being prepared</small>
+      </article>
+
+      <article class="stat-card shipped-card">
+        <span class="stat-icon">➜</span>
+        <p>Shipped</p>
+        <h2>{{ shippedCount }}</h2>
+        <small>Orders dispatched</small>
+      </article>
+
+      <article class="stat-card delivered-card">
+        <span class="stat-icon">✓</span>
+        <p>Delivered</p>
+        <h2>{{ deliveredCount }}</h2>
+        <small>Successfully delivered</small>
+      </article>
+
+      <article class="stat-card revenue-card">
+        <span class="stat-icon">Rs</span>
+        <p>Paid Revenue</p>
+        <h2>{{ totalRevenue | currency:'PKR':'Rs ' }}</h2>
+        <small>Orders marked as paid</small>
+      </article>
+
+    </section>
+
+    <!-- ORDERS TABLE -->
+    <section class="orders-section">
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">ORDER DATABASE</span>
+          <h2>All Orders</h2>
+          <p>Search, filter, update and delete customer orders.</p>
+        </div>
+
+        <span class="order-count">
+          {{ filteredOrders.length }} Results
+        </span>
+      </div>
+
+      <!-- SEARCH AND FILTER -->
+      <div class="toolbar">
+
+        <div class="search-box">
+          <span>⌕</span>
+
+          <input
+            type="text"
+            [(ngModel)]="search"
+            placeholder="Search order number, customer or email...">
+        </div>
+
+        <select [(ngModel)]="filterStatus">
+          <option value="All">All Statuses</option>
+
+          <option *ngFor="let s of statuses" [value]="s">
+            {{ s }}
+          </option>
+        </select>
+
+      </div>
+
+      <!-- MESSAGE -->
+      <div
+        *ngIf="message"
+        class="message"
+        [class.success]="messageType === 'success'"
+        [class.error]="messageType === 'error'">
+        {{ message }}
+      </div>
+
+      <!-- LOADING -->
+      <div *ngIf="loading" class="loading">
+        <div class="spinner"></div>
+        <p>Loading orders...</p>
+      </div>
+
+      <!-- TABLE -->
+      <div class="table-wrap" *ngIf="!loading">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Customer</th>
+              <th>Customer Details</th>
+              <th>Amount</th>
+              <th>Payment</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Update Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let o of filteredOrders">
+
+              <td>
+                <strong class="order-number">
+                  {{ o.orderNumber }}
+                </strong>
+              </td>
+
+              <td>
+                <strong class="customer-name">
+                  {{ o.user?.fullName || 'Customer' }}
+                </strong>
+
+                <small class="email">
+                  {{ o.user?.email }}
+                </small>
+              </td>
+
+              <td class="customer-details-cell">
+  <details class="order-details">
+    <summary>View Details</summary>
+
+    <div class="details-content">
+
+      <h4>Customer Information</h4>
+
+      <p>
+        <strong>Name:</strong>
+        {{ o.user?.fullName || 'Not available' }}
+      </p>
+
+      <p>
+        <strong>Email:</strong>
+        {{ o.user?.email || 'Not available' }}
+      </p>
+
+      <p>
+        <strong>Phone:</strong>
+        {{ o.phoneNumber || 'Not available' }}
+      </p>
+
+      <p>
+        <strong>Shipping Address:</strong>
+        {{ o.shippingAddress || 'Not available' }}
+      </p>
+
+      <p>
+        <strong>Payment Method:</strong>
+        {{ o.paymentMethod }}
+      </p>
+
+      <p>
+        <strong>Discount:</strong>
+        {{ o.discountAmount | currency:'PKR':'Rs ' }}
+      </p>
+
+      <div class="details-divider"></div>
+
+      <h4>Ordered Products</h4>
+
+      <div *ngFor="let item of o.items" class="ordered-product">
+        <div>
+          <strong>{{ item.productName }}</strong>
+          <small>Quantity: {{ item.quantity }}</small>
+        </div>
+
+        <span>
+          {{ (item.unitPrice * item.quantity) | currency:'PKR':'Rs ' }}
+        </span>
+      </div>
+
+      <div class="details-total">
+        <strong>Total Amount</strong>
+        <strong>
+          {{ o.totalAmount | currency:'PKR':'Rs ' }}
+        </strong>
+      </div>
+
+    </div>
+  </details>
+</td>
+
+              <td class="amount">
+                {{ o.totalAmount | currency:'PKR':'Rs ' }}
+              </td>
+
+              <td>
+                <span class="payment">
+                  {{ o.paymentStatus || 'Unpaid' }}
+                </span>
+              </td>
+
+              <td class="date">
+                {{ o.createdAt | date:'mediumDate' }}
+              </td>
+
+              <td>
+                <span
+                  class="status"
+                  [ngClass]="getStatusClass(o.status)">
+                  {{ o.status }}
+                </span>
+              </td>
+
+              <td>
+                <div class="update-actions">
+
+                  <select
+                    [(ngModel)]="o.newStatus"
+                    [disabled]="
+                      o.status === 'Delivered' ||
+                      o.status === 'Cancelled' ||
+                      savingId === o.id
+                    ">
+
+                    <option *ngFor="let s of statuses" [value]="s">
+                      {{ s }}
+                    </option>
+
+                  </select>
+
+                  <button
+                    type="button"
+                    (click)="update(o)"
+                    [disabled]="
+                      o.status === 'Delivered' ||
+                      o.status === 'Cancelled' ||
+                      savingId === o.id ||
+                      o.newStatus === o.status
+                    ">
+
+                    {{ savingId === o.id ? 'Saving...' : 'Save' }}
+
+                  </button>
+
+                </div>
+              </td>
+
+              <!-- DELETE BUTTON -->
+              <td>
+                <button
+                  type="button"
+                  class="delete-order-btn"
+                  (click)="deleteOrder(o)"
+                  [disabled]="deletingId === o.id">
+
+                  {{
+                    deletingId === o.id
+                      ? 'Deleting...'
+                      : 'Delete'
+                  }}
+
+                </button>
+              </td>
+
+            </tr>
+
+            <tr *ngIf="!filteredOrders.length">
+             <td colspan="9" class="no-data">
+                <span>▤</span>
+                <strong>No orders found</strong>
+                <small>Try changing your search or status filter.</small>
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>

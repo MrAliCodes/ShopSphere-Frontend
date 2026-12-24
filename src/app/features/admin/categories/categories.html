@@ -1,0 +1,252 @@
+
+<div class="admin-layout">
+
+  <app-sidebar></app-sidebar>
+
+  <main class="categories-page">
+
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">STORE MANAGEMENT</span>
+        <h1>Categories</h1>
+        <p>Organize and manage your store categories.</p>
+      </div>
+
+      <div class="header-icon">
+        <span>▦</span>
+      </div>
+    </div>
+
+    <!-- Statistics -->
+    <section class="stats-grid">
+
+      <div class="stat-card">
+        <div class="stat-icon total-icon">▦</div>
+        <div>
+          <span>Total Categories</span>
+          <h2>{{ categories.length }}</h2>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon active-icon">✓</div>
+        <div>
+          <span>Active Categories</span>
+          <h2>{{ activeCount }}</h2>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon inactive-icon">○</div>
+        <div>
+          <span>Inactive Categories</span>
+          <h2>{{ inactiveCount }}</h2>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Notification -->
+    <div
+      *ngIf="message"
+      class="notification"
+      [class.success]="messageType === 'success'"
+      [class.error]="messageType === 'error'">
+
+      <span>{{ message }}</span>
+
+      <button type="button" (click)="message = ''">×</button>
+    </div>
+
+    <!-- Category Form -->
+    <section class="form-card">
+
+      <div class="section-heading">
+        <div>
+          <h2>{{ editingId ? 'Update Category' : 'Add New Category' }}</h2>
+          <p>
+            {{ editingId
+              ? 'Update your existing category information.'
+              : 'Create a new category for your products.' }}
+          </p>
+        </div>
+
+        <span class="form-badge">
+          {{ editingId ? 'EDIT MODE' : 'NEW CATEGORY' }}
+        </span>
+      </div>
+
+      <form #categoryForm="ngForm" (ngSubmit)="save()">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Category Name *</label>
+
+            <input
+              type="text"
+              name="name"
+              [(ngModel)]="form.name"
+              placeholder="e.g. Electronics"
+              required
+              maxlength="100">
+          </div>
+
+          <div class="form-group">
+            <label>Image URL</label>
+
+            <input
+              type="text"
+              name="imageUrl"
+              [(ngModel)]="form.imageUrl"
+              placeholder="https://example.com/image.jpg">
+          </div>
+
+          <div class="form-group full-width">
+            <label>Description</label>
+
+            <textarea
+              name="description"
+              [(ngModel)]="form.description"
+              placeholder="Write category description..."
+              rows="3">
+            </textarea>
+          </div>
+
+          <div class="form-group status-group">
+            <label class="status-label">Category Status</label>
+
+            <label class="toggle-option">
+              <input
+                type="checkbox"
+                name="isActive"
+                [(ngModel)]="form.isActive">
+
+              <span class="toggle-text">
+                {{ form.isActive ? 'Active' : 'Inactive' }}
+              </span>
+            </label>
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+
+          <button
+            type="submit"
+            class="primary-btn"
+            [disabled]="saving || !categoryForm.valid">
+
+            {{ saving
+              ? 'Saving...'
+              : editingId
+                ? 'Update Category'
+                : 'Add Category' }}
+          </button>
+
+          <button
+            type="button"
+            class="secondary-btn"
+            (click)="reset()">
+
+            Reset
+          </button>
+
+        </div>
+
+      </form>
+    </section>
+
+    <!-- Category List -->
+    <section class="list-card">
+
+      <div class="list-header">
+        <div>
+          <h2>All Categories</h2>
+          <p>Manage your existing categories.</p>
+        </div>
+
+        <div class="search-box">
+          <span>⌕</span>
+          <input
+            type="text"
+            [(ngModel)]="searchText"
+            placeholder="Search categories...">
+        </div>
+      </div>
+
+      <div *ngIf="loading" class="loading-state">
+        Loading categories...
+      </div>
+
+      <div
+        *ngIf="!loading && filteredCategories.length === 0"
+        class="empty-state">
+
+        <div class="empty-icon">▦</div>
+        <h3>No Categories Found</h3>
+        <p>Add a new category to get started.</p>
+      </div>
+
+      <div
+        class="category-grid"
+        *ngIf="!loading && filteredCategories.length > 0">
+
+        <article
+          class="category-card"
+          *ngFor="let c of filteredCategories; trackBy: trackByCategoryId">
+
+          <div class="category-image">
+            <img
+              *ngIf="c.imageUrl"
+              [src]="c.imageUrl"
+              [alt]="c.name">
+
+            <span *ngIf="!c.imageUrl">▦</span>
+          </div>
+
+          <div class="category-content">
+
+            <div class="category-title-row">
+              <h3>{{ c.name }}</h3>
+
+              <span
+                class="status-badge"
+                [class.active]="c.isActive"
+                [class.inactive]="!c.isActive">
+
+                {{ c.isActive ? 'Active' : 'Inactive' }}
+              </span>
+            </div>
+
+            <p class="description">
+              {{ c.description || 'No description available.' }}
+            </p>
+
+            <div class="category-actions">
+
+              <button
+                type="button"
+                class="edit-btn"
+                (click)="edit(c)">
+                Edit
+              </button>
+
+              <button
+                type="button"
+                class="delete-btn"
+                (click)="remove(c.id)">
+                Delete
+              </button>
+
+            </div>
+
+          </div>
+        </article>
+
+      </div>
+
+    </section>
+
+  </main>
+</div>

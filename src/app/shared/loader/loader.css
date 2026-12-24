@@ -1,0 +1,22 @@
+.loader-container {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  color: #94a3b8;
+}
+
+.spinner {
+  width: 42px;
+  height: 42px;
+  border: 4px solid #263650;
+  border-top-color: #287ff0;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

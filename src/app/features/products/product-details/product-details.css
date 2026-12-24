@@ -1,0 +1,310 @@
+
+:host {
+  display: block;
+  min-height: 100%;
+  background: #f5f4ef;
+}
+
+.details-page {
+  min-height: 85vh;
+  padding: 55px 20px;
+  background: #f5f4ef;
+}
+
+/* Main Layout */
+
+.details {
+  max-width: 1200px;
+  margin: auto;
+  padding: 35px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+  background: #ffffff;
+  border: 1px solid #e9e7de;
+  border-radius: 22px;
+  box-shadow: 0 15px 45px rgba(40, 40, 30, .07);
+}
+
+/* Image */
+
+.photo {
+  height: 480px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: #f0efe8;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Badges */
+
+.stock-badge,
+.featured-badge {
+  position: absolute;
+  top: 18px;
+  padding: 9px 15px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.stock-badge {
+  left: 18px;
+  background: #e2eee4;
+  color: #376b45;
+}
+
+.stock-badge.out {
+  background: #f8e3df;
+  color: #a23e32;
+}
+
+.featured-badge {
+  right: 18px;
+  background: #e9e4d2;
+  color: #796333;
+}
+
+/* Information */
+
+.information {
+  color: #292c26;
+}
+
+.eyebrow {
+  color: #858b70;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.information h1 {
+  font-size: 38px;
+  font-weight: 800;
+  margin: 20px 0;
+  color: #292c26;
+  line-height: 1.2;
+}
+
+.description {
+  color: #77796f;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 25px;
+}
+
+/* Price */
+
+.price {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 25px 0;
+}
+
+.price h2 {
+  color: #687653;
+  font-size: 30px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.price del {
+  color: #99998f;
+  font-size: 17px;
+}
+
+/* Meta */
+
+.product-meta {
+  border-top: 1px solid #e9e7de;
+  border-bottom: 1px solid #e9e7de;
+  padding: 22px 0;
+  display: grid;
+  gap: 18px;
+}
+
+.product-meta div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.product-meta span {
+  color: #85877d;
+  font-size: 14px;
+}
+
+.product-meta strong {
+  color: #34372e;
+  font-size: 14px;
+  text-align: right;
+}
+
+/* Cart Button */
+
+.cart-btn {
+  width: 100%;
+  padding: 17px;
+  background: #687653;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  margin: 28px 0 18px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.cart-btn:hover:not(:disabled) {
+  background: #4e5c3d;
+  transform: translateY(-2px);
+}
+
+.cart-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+/* Navigation */
+
+.back {
+  display: inline-block;
+  color: #687653;
+  text-decoration: none;
+  margin-top: 15px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.back:hover {
+  color: #3e4b30;
+}
+
+/* Messages */
+
+.message {
+  color: #36774b;
+  background: #e7f3e8;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.message.error {
+  color: #a23e32;
+  background: #fae9e6;
+}
+
+/* Loading */
+
+.loading {
+  text-align: center;
+  padding: 120px 20px;
+  color: #687653;
+}
+
+.spinner {
+  width: 42px;
+  height: 42px;
+  border: 4px solid #e3e4da;
+  border-top-color: #687653;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+  margin: 0 auto 18px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error */
+
+.error-state {
+  text-align: center;
+  padding: 100px 20px;
+  color: #292c26;
+}
+
+.error-icon {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  margin: auto;
+  border-radius: 50%;
+  background: #f5e7e1;
+  color: #a23e32;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.error-state p {
+  color: #77796f;
+  margin: 15px 0;
+}
+
+.error-state a {
+  color: #687653;
+  font-weight: 700;
+}
+
+/* Responsive */
+
+@media(max-width: 800px) {
+
+  .details {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 22px;
+  }
+
+  .photo {
+    height: 350px;
+  }
+
+  .information h1 {
+    font-size: 30px;
+  }
+
+}
+
+@media(max-width: 480px) {
+
+  .details-page {
+    padding: 20px 12px;
+  }
+
+  .details {
+    padding: 16px;
+    border-radius: 15px;
+  }
+
+  .photo {
+    height: 280px;
+  }
+
+  .information h1 {
+    font-size: 26px;
+  }
+
+  .price h2 {
+    font-size: 25px;
+  }
+
+}

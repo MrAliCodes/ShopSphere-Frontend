@@ -1,0 +1,292 @@
+
+<div class="admin-layout">
+
+  <app-sidebar></app-sidebar>
+
+  <main class="main-content">
+
+    <!-- PAGE HEADER -->
+    <header class="page-header">
+
+      <div class="header-content">
+        <div class="breadcrumb">
+          <span>Dashboard</span>
+          <i>/</i>
+          <span class="active">Users</span>
+        </div>
+
+        <div class="title-row">
+          <div>
+            <span class="eyebrow">USER MANAGEMENT</span>
+            <h1>Users <span>Management</span></h1>
+            <p>Manage, monitor and explore all registered ShopSphere accounts.</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="refresh-btn"
+              (click)="load()"
+              [disabled]="loading">
+
+        <span [class.spinning]="loading">↻</span>
+        {{loading ? 'Refreshing...' : 'Refresh Data'}}
+
+      </button>
+
+    </header>
+
+    <!-- STATISTICS -->
+    <section class="stats-grid">
+
+      <article class="stat-card total-card">
+
+        <div class="stat-top">
+          <div class="stat-icon blue-icon">♙</div>
+          <span class="stat-label">TOTAL USERS</span>
+        </div>
+
+        <h2>{{users.length}}</h2>
+
+        <p>All registered accounts</p>
+
+        <div class="stat-decoration"></div>
+
+      </article>
+
+      <article class="stat-card admin-card">
+
+        <div class="stat-top">
+          <div class="stat-icon purple-icon">♛</div>
+          <span class="stat-label">ADMINISTRATORS</span>
+        </div>
+
+        <h2>{{totalAdmins}}</h2>
+
+        <p>Users with admin privileges</p>
+
+        <div class="stat-decoration"></div>
+
+      </article>
+
+      <article class="stat-card customer-card">
+
+        <div class="stat-top">
+          <div class="stat-icon green-icon">♙</div>
+          <span class="stat-label">CUSTOMERS</span>
+        </div>
+
+        <h2>{{totalCustomers}}</h2>
+
+        <p>Registered customer accounts</p>
+
+        <div class="stat-decoration"></div>
+
+      </article>
+
+      <article class="stat-card seller-card">
+
+        <div class="stat-top">
+          <div class="stat-icon orange-icon">◇</div>
+          <span class="stat-label">SELLERS</span>
+        </div>
+
+        <h2>{{totalSellers}}</h2>
+
+        <p>Seller accounts</p>
+
+        <div class="stat-decoration"></div>
+
+      </article>
+
+    </section>
+
+    <!-- USERS SECTION -->
+    <section class="users-section">
+
+      <div class="section-header">
+
+        <div>
+          <span class="section-tag">ACCOUNT DIRECTORY</span>
+          <h2>All Registered Users</h2>
+          <p>View and monitor your platform members.</p>
+        </div>
+
+        <div class="user-count">
+          <span class="count-dot"></span>
+          {{filteredUsers.length}} Users Found
+        </div>
+
+      </div>
+
+      <!-- SEARCH & FILTER -->
+      <div class="toolbar">
+
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+
+          <input
+            type="text"
+            [(ngModel)]="search"
+            placeholder="Search by name, email or username...">
+
+          <button
+            *ngIf="search"
+            class="clear-search"
+            (click)="search = ''">
+            ×
+          </button>
+        </div>
+
+        <div class="filter-box">
+
+          <span>Role:</span>
+
+          <select [(ngModel)]="filterRole">
+            <option value="All">All Roles</option>
+            <option value="Admin">Administrators</option>
+            <option value="Customer">Customers</option>
+            <option value="Seller">Sellers</option>
+          </select>
+
+        </div>
+
+      </div>
+
+      <!-- ERROR -->
+      <div *ngIf="message" class="error-message">
+        <span>!</span>
+        {{message}}
+
+        <button (click)="load()">Retry</button>
+      </div>
+
+      <!-- LOADING -->
+      <div *ngIf="loading" class="loading-container">
+
+        <div class="loader"></div>
+        <h3>Loading Users</h3>
+        <p>Please wait while we fetch your users...</p>
+
+      </div>
+
+      <!-- TABLE -->
+      <div class="table-wrapper" *ngIf="!loading">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>USER INFORMATION</th>
+              <th>EMAIL ADDRESS</th>
+              <th>USERNAME</th>
+              <th>ACCOUNT ROLE</th>
+              <th>JOINED DATE</th>
+              <th>USER ID</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let user of filteredUsers">
+
+              <td>
+                <div class="user-profile">
+
+                  <div
+                    class="avatar"
+                    [ngClass]="getAvatarColor(user.id)">
+
+                    {{getInitial(user.fullName)}}
+
+                  </div>
+
+                  <div class="user-details">
+                    <strong>{{user.fullName || 'Unnamed User'}}</strong>
+                    <small>Registered Member</small>
+                  </div>
+
+                </div>
+              </td>
+
+              <td>
+                <span class="email-text">
+                  {{user.email || 'No email'}}
+                </span>
+              </td>
+
+              <td>
+                <span class="username">
+                  @{{user.userName || 'user'}}
+                </span>
+              </td>
+
+              <td>
+                <span
+                  class="role-badge"
+                  [ngClass]="getRoleClass(user.roles)">
+
+                  <span class="role-dot"></span>
+                  {{user.roles?.join(', ') || 'Customer'}}
+
+                </span>
+              </td>
+
+              <td>
+                <span class="date-text">
+                  {{user.createdAt | date:'mediumDate'}}
+                </span>
+              </td>
+
+              <td>
+                <span class="user-id">
+                  #{{user.id}}
+                </span>
+              </td>
+
+            </tr>
+
+            <tr *ngIf="!filteredUsers.length">
+
+              <td colspan="6">
+
+                <div class="empty-state">
+                  <div class="empty-icon">♙</div>
+                  <h3>No Users Found</h3>
+                  <p>
+                    No accounts match your current search or filter.
+                  </p>
+
+                  <button (click)="search = ''; filterRole = 'All'">
+                    Clear Filters
+                  </button>
+                </div>
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <!-- FOOTER -->
+      <div class="table-footer" *ngIf="!loading && filteredUsers.length">
+
+        <span>
+          Showing <strong>{{filteredUsers.length}}</strong>
+          of <strong>{{users.length}}</strong> registered accounts
+        </span>
+
+        <span class="secure-label">
+          <span>●</span> Secure Admin View
+        </span>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>

@@ -1,0 +1,217 @@
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+  <div class="hero-content">
+
+    <span class="eyebrow">
+      THE ART OF SMART SHOPPING
+    </span>
+
+    <h1>
+      Discover Your
+      <span>Everyday Style.</span>
+    </h1>
+
+    <p>
+      Explore thoughtfully selected products,
+      discover something special and enjoy
+      a better shopping experience.
+    </p>
+
+    <div class="hero-actions">
+
+      <a routerLink="/products" class="hero-btn">
+        Explore Collection <span>→</span>
+      </a>
+
+      <a routerLink="/products" class="secondary-btn">
+        Discover More
+      </a>
+
+    </div>
+
+    <div class="hero-note">
+      <span class="note-icon">✦</span>
+      Quality products. Better choices. Easy shopping.
+    </div>
+
+  </div>
+
+  <div class="hero-art">
+
+    <div class="art-circle"></div>
+
+    <div class="floating-card card-top">
+      <span>✦</span>
+      <div>
+        <strong>Curated Collection</strong>
+        <small>Something for everyone</small>
+      </div>
+    </div>
+
+    <div class="shopping-display">
+      <div class="display-shadow"></div>
+      <div class="display-bag">
+        <div class="bag-handle"></div>
+        <div class="bag-body">
+          <span>SHOP</span>
+          <strong>SPHERE</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="floating-card card-bottom">
+      <span>✓</span>
+      <div>
+        <strong>Easy Shopping</strong>
+        <small>Simple & convenient</small>
+      </div>
+    </div>
+
+    <div class="art-dot dot-one"></div>
+    <div class="art-dot dot-two"></div>
+
+  </div>
+
+</section>
+
+
+<!-- BENEFITS SECTION -->
+<section class="benefits">
+
+  <article class="benefit-card">
+    <span class="benefit-icon">✧</span>
+    <div>
+      <h3>Easy Shopping</h3>
+      <p>Find your favourite products</p>
+    </div>
+  </article>
+
+  <article class="benefit-card">
+    <span class="benefit-icon">♙</span>
+    <div>
+      <h3>Secure Account</h3>
+      <p>Your account stays protected</p>
+    </div>
+  </article>
+
+  <article class="benefit-card">
+    <span class="benefit-icon">▣</span>
+    <div>
+      <h3>Order Tracking</h3>
+      <p>Follow your purchases easily</p>
+    </div>
+  </article>
+
+  <article class="benefit-card">
+    <span class="benefit-icon">₹</span>
+    <div>
+      <h3>Cash on Delivery</h3>
+      <p>Convenient payment option</p>
+    </div>
+  </article>
+
+</section>
+
+
+<!-- FEATURED PRODUCTS -->
+<section class="featured-products">
+
+  <div class="heading">
+
+    <div>
+      <span class="section-label">HANDPICKED FOR YOU</span>
+      <h2>Featured Products</h2>
+      <p>Explore our latest collection of selected products.</p>
+    </div>
+
+    <a routerLink="/products" class="view-all">
+      View All Products <span>→</span>
+    </a>
+
+  </div>
+
+
+  <!-- MESSAGE -->
+  <div
+    *ngIf="message"
+    class="message"
+    [class.success]="messageType === 'success'"
+    [class.error]="messageType === 'error'">
+
+    <span>{{ messageType === 'success' ? '✓' : '!' }}</span>
+    {{ message }}
+
+  </div>
+
+
+  <!-- LOADING -->
+  <div class="loading" *ngIf="loading">
+
+    <div class="loader-circle"></div>
+    <p>Discovering products...</p>
+
+  </div>
+
+
+  <!-- PRODUCTS -->
+  <div
+    class="product-grid"
+    *ngIf="!loading && products.length > 0">
+
+    <app-product-card
+      *ngFor="let product of products"
+      [product]="product"
+      (add)="addToCart($event)">
+    </app-product-card>
+
+  </div>
+
+
+  <!-- EMPTY STATE -->
+  <div
+    class="empty-products"
+    *ngIf="!loading && products.length === 0 && !message">
+
+    <span>◇</span>
+    <h3>No products available</h3>
+    <p>Our collection will be updated soon.</p>
+
+    <a routerLink="/products">Explore Products</a>
+
+  </div>
+
+</section>
+
+
+<!-- PROMO SECTION -->
+<section class="promo">
+
+  <div class="promo-content">
+
+    <span class="section-label">THE SHOPSPHERE EXPERIENCE</span>
+
+    <h2>
+      Find What You Love.
+      <span>Make It Yours.</span>
+    </h2>
+
+    <p>
+      Discover a collection made to bring quality,
+      convenience and style into your everyday life.
+    </p>
+
+    <a routerLink="/products">
+      Start Shopping <span>→</span>
+    </a>
+
+  </div>
+
+  <div class="promo-decoration">
+    <span>✦</span>
+    <strong>S</strong>
+    <small>SHOPSPHERE</small>
+  </div>
+
+</section>

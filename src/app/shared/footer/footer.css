@@ -1,0 +1,33 @@
+footer {
+  padding: 35px 7% 15px;
+  background: #0b1629;
+  border-top: 1px solid #263650;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+footer h2 { color: white; }
+footer h2 span { color: #55a1ff; }
+footer p { color: #94a3b8; margin-top: 12px; }
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-links a { color: #aabbd0; text-decoration: none; }
+
+.copyright {
+  border-top: 1px solid #263650;
+  margin-top: 30px;
+  padding-top: 15px;
+  text-align: center;
+  color: #71839c;
+  font-size: 12px;
+}

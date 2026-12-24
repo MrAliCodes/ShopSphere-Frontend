@@ -1,0 +1,195 @@
+
+<div class="admin-layout">
+
+  <app-sidebar></app-sidebar>
+
+  <main class="dashboard-page">
+
+    <!-- Header -->
+    <div class="heading">
+
+      <div>
+        <span class="eyebrow">STORE MANAGEMENT</span>
+        <h1>Admin Dashboard</h1>
+        <p>Welcome to ShopSphere administration.</p>
+
+        <small class="updated" *ngIf="lastUpdated">
+          Last updated: {{ lastUpdated | date:'shortTime' }}
+        </small>
+      </div>
+
+
+
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading && !data" class="loading">
+      <div class="loader"></div>
+      Loading dashboard statistics...
+    </div>
+
+    <!-- Error -->
+    <div *ngIf="message" class="message">
+      <span>{{ message }}</span>
+
+      <button
+        type="button"
+        (click)="loadDashboard()">
+        Try Again
+      </button>
+    </div>
+
+    <ng-container *ngIf="data as d">
+
+      <!-- Statistics -->
+      <section class="stats">
+
+        <article class="stat-card">
+
+          <div class="stat-top">
+            <span>Total Users</span>
+            <div class="stat-icon users-icon">♙</div>
+          </div>
+
+          <h2>{{ d.totalUsers }}</h2>
+          <small>Registered customers</small>
+
+        </article>
+
+        <article class="stat-card">
+
+          <div class="stat-top">
+            <span>Total Products</span>
+            <div class="stat-icon products-icon">▣</div>
+          </div>
+
+          <h2>{{ d.totalProducts }}</h2>
+          <small>Products in your store</small>
+
+        </article>
+
+        <article class="stat-card">
+
+          <div class="stat-top">
+            <span>Categories</span>
+            <div class="stat-icon categories-icon">▦</div>
+          </div>
+
+          <h2>{{ d.totalCategories }}</h2>
+          <small>Store categories</small>
+
+        </article>
+
+        <article class="stat-card">
+
+          <div class="stat-top">
+            <span>Total Orders</span>
+            <div class="stat-icon orders-icon">▤</div>
+          </div>
+
+          <h2>{{ d.totalOrders }}</h2>
+          <small>All store orders</small>
+
+        </article>
+
+        <article class="stat-card revenue-card">
+
+          <div class="stat-top">
+            <span>Total Revenue</span>
+            <div class="stat-icon revenue-icon">₨</div>
+          </div>
+
+          <h2>{{ d.totalRevenue | currency:'PKR':'Rs ' }}</h2>
+          <small>Revenue from paid orders</small>
+
+        </article>
+
+        <article class="stat-card">
+
+          <div class="stat-top">
+            <span>Pending Orders</span>
+            <div class="stat-icon pending-icon">◷</div>
+          </div>
+
+          <h2>{{ d.pendingOrders }}</h2>
+          <small>Awaiting processing</small>
+
+        </article>
+
+      </section>
+
+      <!-- Recent Orders -->
+      <section class="recent">
+
+        <div class="section-heading">
+
+          <div>
+            <h2>Recent Orders</h2>
+            <p>Latest customer orders from your store.</p>
+          </div>
+
+          <a routerLink="/admin/orders">
+            View All →
+          </a>
+
+        </div>
+
+        <div class="table-wrap">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr *ngFor="let o of d.recentOrders">
+
+                <td class="order-number">
+                  {{ o.orderNumber }}
+                </td>
+
+                <td>{{ o.customer }}</td>
+
+                <td class="amount">
+                  {{ o.totalAmount | currency:'PKR':'Rs ' }}
+                </td>
+
+                <td>
+                  <span class="status">
+                    {{ o.status }}
+                  </span>
+                </td>
+
+                <td>
+                  {{ o.createdAt | date:'mediumDate' }}
+                </td>
+
+              </tr>
+
+              <tr *ngIf="!d.recentOrders?.length">
+                <td colspan="5" class="empty">
+                  No orders available.
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+    </ng-container>
+
+  </main>
+
+</div>

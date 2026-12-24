@@ -1,0 +1,80 @@
+
+<aside class="sidebar">
+
+  <!-- Brand -->
+  <a routerLink="/admin/dashboard" class="brand">
+    <div class="brand-logo">S</div>
+
+    <div class="brand-info">
+      <strong>ShopSphere</strong>
+      <span>ADMIN PANEL</span>
+    </div>
+  </a>
+
+  <div class="sidebar-divider"></div>
+
+  <!-- Administration -->
+  <span class="label">MAIN MENU</span>
+
+  <nav class="navigation">
+
+    <a
+      routerLink="/admin/dashboard"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }">
+
+      <span class="nav-icon">▦</span>
+      <span class="nav-text">Dashboard</span>
+      <span class="active-indicator"></span>
+    </a>
+
+    <a routerLink="/admin/products" routerLinkActive="active">
+      <span class="nav-icon">▣</span>
+      <span class="nav-text">Products</span>
+      <span class="active-indicator"></span>
+    </a>
+
+    <a routerLink="/admin/categories" routerLinkActive="active">
+      <span class="nav-icon">◈</span>
+      <span class="nav-text">Categories</span>
+      <span class="active-indicator"></span>
+    </a>
+
+    <a routerLink="/admin/orders" routerLinkActive="active">
+      <span class="nav-icon">▤</span>
+      <span class="nav-text">Orders</span>
+      <span class="active-indicator"></span>
+    </a>
+
+    <a routerLink="/admin/users" routerLinkActive="active">
+      <span class="nav-icon">♙</span>
+      <span class="nav-text">Users</span>
+      <span class="active-indicator"></span>
+    </a>
+
+  </nav>
+
+  <!-- Store -->
+  <div class="sidebar-bottom">
+
+    <span class="label">STORE</span>
+
+    <a routerLink="/home" class="store-link">
+      <span class="nav-icon">←</span>
+      <span class="nav-text">Back to Store</span>
+    </a>
+
+    <div class="admin-profile">
+      <div class="profile-avatar">A</div>
+
+      <div class="profile-info">
+        <strong>Administrator</strong>
+        <span>Store Management</span>
+      </div>
+
+      <span class="online-dot"></span>
+    </div>
+
+  </div>
+
+</aside>

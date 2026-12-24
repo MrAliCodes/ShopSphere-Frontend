@@ -1,1 +1,52 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  background: #080f1e;
+  color: #e8efff;
+  font-family: 'Inter', sans-serif;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+}
+
+button {
+  transition: .2s ease;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+a { transition: .2s ease; }
+
+::selection {
+  background: #287ff0;
+  color: white;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #080f1e; }
+::-webkit-scrollbar-thumb {
+  background: #29466d;
+  border-radius: 10px;
+}

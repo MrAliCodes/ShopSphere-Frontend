@@ -1,0 +1,478 @@
+
+<div class="admin-layout">
+
+  <app-sidebar></app-sidebar>
+
+  <main class="main-content">
+
+    <header class="page-header">
+      <div>
+        <span class="eyebrow">INVENTORY MANAGEMENT</span>
+        <h1>Product <span>Management</span></h1>
+        <p>Manage your ShopSphere products, pricing and inventory.</p>
+      </div>
+
+      <button
+        class="refresh-btn"
+        type="button"
+        (click)="load()"
+        [disabled]="loading">
+        <span>{{ loading ? '◌' : '↻' }}</span>
+        {{ loading ? 'Refreshing...' : 'Refresh Products' }}
+      </button>
+    </header>
+
+    <!-- STATISTICS -->
+    <section class="stats-grid">
+
+      <article class="stat-card">
+        <div class="stat-icon">◇</div>
+        <span>TOTAL PRODUCTS</span>
+        <h2>{{ products.length }}</h2>
+        <small>Products in inventory</small>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon green-icon">▦</div>
+        <span>TOTAL STOCK</span>
+        <h2>{{ totalStock }}</h2>
+        <small>Available inventory units</small>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon purple-icon">★</div>
+        <span>FEATURED PRODUCTS</span>
+        <h2>{{ featuredCount }}</h2>
+        <small>Featured in your store</small>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon orange-icon">!</div>
+        <span>LOW STOCK</span>
+        <h2>{{ lowStockCount }}</h2>
+        <small>Products with 5 or fewer units</small>
+      </article>
+
+    </section>
+
+    <!-- ADD / EDIT PRODUCT -->
+    <section class="form-section">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-tag">PRODUCT DETAILS</span>
+
+          <h2>
+            {{ editingId ? 'Update Product' : 'Add New Product' }}
+          </h2>
+
+          <p>
+            {{ editingId
+              ? 'Update your existing product information.'
+              : 'Fill in the details to add a new store product.' }}
+          </p>
+        </div>
+
+        <span class="form-badge">
+          {{ editingId ? 'EDIT MODE' : 'NEW PRODUCT' }}
+        </span>
+      </div>
+
+      <form (ngSubmit)="save()" #productForm="ngForm">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Product Name *</label>
+            <input
+              type="text"
+              name="name"
+              [(ngModel)]="form.name"
+              placeholder="Enter product name"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label>SKU *</label>
+            <input
+              type="text"
+              name="sku"
+              [(ngModel)]="form.sku"
+              placeholder="e.g. PROD-001"
+              required>
+          </div>
+
+          <div class="form-group full-width">
+            <label>Description *</label>
+            <textarea
+              name="description"
+              [(ngModel)]="form.description"
+              placeholder="Write product description..."
+              rows="4"
+              required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Regular Price *</label>
+            <input
+              type="number"
+              name="price"
+              [(ngModel)]="form.price"
+              placeholder="0.00"
+              min="0.01"
+              step="0.01"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label>Discount Price</label>
+            <input
+              type="number"
+              name="discountPrice"
+              [(ngModel)]="form.discountPrice"
+              placeholder="Optional discount"
+              min="0.01"
+              step="0.01">
+          </div>
+
+          <div class="form-group">
+            <label>Stock Quantity *</label>
+            <input
+              type="number"
+              name="stockQuantity"
+              [(ngModel)]="form.stockQuantity"
+              placeholder="Available quantity"
+              min="0"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label>Category *</label>
+            <select
+              name="categoryId"
+              [(ngModel)]="form.categoryId"
+              required>
+
+              <option [ngValue]="0">Select Category</option>
+
+              <option
+                *ngFor="let c of categories"
+                [ngValue]="c.id">
+                {{ c.name }}
+              </option>
+
+            </select>
+          </div>
+
+          <!-- IMAGE UPLOAD -->
+          <div class="form-group full-width">
+
+            <label>Product Image</label>
+
+            <div class="image-upload-area">
+
+              <input
+                id="productImage"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                (change)="onImageSelected($event)">
+
+              <label for="productImage" class="upload-label">
+                <span class="upload-icon">↑</span>
+                <strong>Choose Product Image</strong>
+                <small>JPG, PNG or WEBP · Maximum 5 MB</small>
+              </label>
+
+            </div>
+
+            <small class="upload-note" *ngIf="selectedFile">
+              Selected: {{ selectedFile.name }}
+            </small>
+
+            <small class="upload-note" *ngIf="!selectedFile && editingId">
+              Leave empty to keep the existing product image.
+            </small>
+
+          </div>
+
+          <!-- IMAGE PREVIEW -->
+          <div
+            class="image-preview"
+            *ngIf="imagePreview && !imageError">
+
+            <img
+              [src]="imagePreview"
+              alt="Product Preview"
+              (error)="imageError = true">
+
+            <span>Image Preview</span>
+
+            <button
+              type="button"
+              class="remove-image-btn"
+              (click)="removeSelectedImage()">
+              Remove Selected Image
+            </button>
+
+          </div>
+
+          <div
+            class="image-error full-width"
+            *ngIf="imageError">
+            Unable to load image. Please select another image.
+          </div>
+
+          <div class="featured-option full-width">
+            <label class="featured">
+
+              <input
+                type="checkbox"
+                name="isFeatured"
+                [(ngModel)]="form.isFeatured">
+
+              <span class="custom-check"></span>
+
+              <span>
+                <strong>Featured Product</strong>
+                <small>Highlight this product in your store.</small>
+              </span>
+
+            </label>
+          </div>
+
+        </div>
+
+        <!-- FORM ACTIONS -->
+        <div class="form-actions">
+
+          <button
+            type="submit"
+            class="save-btn"
+            [disabled]="saving || !productForm.valid">
+
+            {{ saving
+              ? 'Uploading / Saving...'
+              : editingId
+                ? '✓ Update Product'
+                : '+ Add Product' }}
+
+          </button>
+
+          <button
+            type="button"
+            class="cancel-btn"
+            (click)="reset()">
+
+            {{ editingId ? 'Cancel Editing' : 'Reset Form' }}
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+    <!-- INVENTORY -->
+    <section class="inventory-section">
+
+      <div class="section-heading inventory-heading">
+
+        <div>
+          <span class="section-tag">STORE INVENTORY</span>
+          <h2>All Products</h2>
+          <p>Monitor and manage your complete product inventory.</p>
+        </div>
+
+        <div class="inventory-count">
+          {{ filteredProducts.length }} Products
+        </div>
+
+      </div>
+
+      <!-- SEARCH -->
+      <div class="inventory-toolbar">
+
+        <div class="search-box">
+          <span>⌕</span>
+
+          <input
+            type="text"
+            [(ngModel)]="search"
+            placeholder="Search product name or SKU...">
+
+          <button
+            *ngIf="search"
+            type="button"
+            (click)="search = ''">
+            ×
+          </button>
+        </div>
+
+      </div>
+
+      <!-- LOADING -->
+      <div class="loading-state" *ngIf="loading">
+        <div class="loader"></div>
+        <h3>Loading Inventory</h3>
+        <p>Please wait while products are being loaded.</p>
+      </div>
+
+      <!-- TABLE -->
+      <div class="table-wrap" *ngIf="!loading">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>PRODUCT</th>
+              <th>SKU</th>
+              <th>PRICE</th>
+              <th>STOCK</th>
+              <th>STATUS</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr
+              *ngFor="let p of filteredProducts; trackBy: trackByProductId">
+
+              <td>
+                <div class="product-info">
+
+                  <img
+                    [src]="getImageUrl(p.imageUrl)"
+                    [alt]="p.name"
+                    (error)="$any($event.target).src='https://placehold.co/80x80?text=Product'">
+
+                  <div>
+                    <strong>{{ p.name }}</strong>
+                    <small>
+                      {{ p.isFeatured ? '★ Featured Product' : 'Regular Product' }}
+                    </small>
+                  </div>
+
+                </div>
+              </td>
+
+              <td>
+                <span class="sku">{{ p.sku }}</span>
+              </td>
+
+              <td>
+                <div class="price-info">
+                  <strong>Rs. {{ p.discountPrice || p.price }}</strong>
+                  <del *ngIf="p.discountPrice">
+                    Rs. {{ p.price }}
+                  </del>
+                </div>
+              </td>
+
+              <td>
+                <span class="stock-value">{{ p.stockQuantity }}</span>
+              </td>
+
+              <td>
+                <span
+                  class="stock-badge"
+                  [ngClass]="{
+                    'in-stock': p.stockQuantity > 5,
+                    'low-stock': p.stockQuantity > 0 && p.stockQuantity <= 5,
+                    'out-stock': p.stockQuantity === 0
+                  }">
+
+                  {{
+                    p.stockQuantity === 0
+                      ? 'Out of Stock'
+                      : p.stockQuantity <= 5
+                        ? 'Low Stock'
+                        : 'In Stock'
+                  }}
+
+                </span>
+              </td>
+
+              <td>
+                <div class="action-buttons">
+
+                  <button
+                    type="button"
+                    class="edit-btn"
+                    (click)="edit(p)">
+                    Edit
+                  </button>
+
+                  <button
+                    type="button"
+                    class="delete-btn"
+                    (click)="remove(p.id)">
+                    Deactivate
+                  </button>
+
+                </div>
+              </td>
+
+            </tr>
+
+            <tr *ngIf="!filteredProducts.length">
+              <td colspan="6">
+
+                <div class="empty-state">
+                  <span>◇</span>
+                  <h3>No Products Found</h3>
+                  <p>Try another search or add a new product.</p>
+
+                  <button
+                    type="button"
+                    (click)="search = ''">
+                    Clear Search
+                  </button>
+                </div>
+
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <!-- FOOTER -->
+      <div class="inventory-footer" *ngIf="!loading">
+
+        <span>
+          Showing {{ filteredProducts.length }} of {{ products.length }} products
+        </span>
+
+        <span class="secure-label">
+          ● Inventory Management
+        </span>
+
+      </div>
+
+    </section>
+
+    <!-- NOTIFICATION -->
+    <div
+      *ngIf="message"
+      class="notification"
+      [ngClass]="messageType">
+
+      <span>{{ messageType === 'success' ? '✓' : '!' }}</span>
+
+      {{ message }}
+
+      <button
+        type="button"
+        (click)="message = ''">
+        ×
+      </button>
+
+    </div>
+
+  </main>
+
+</div>

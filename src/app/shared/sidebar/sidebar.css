@@ -1,0 +1,290 @@
+
+:host {
+  display: block;
+  flex-shrink: 0;
+  width: 250px;
+  min-height: 100%;
+  background: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  width: 250px;
+  height: 100vh;
+  min-height: 600px;
+  padding: 24px 17px 18px;
+  background: #FFFFFF;
+  border-right: 1px solid #E8E7DF;
+  overflow-y: auto;
+}
+
+/* Brand */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 8px 21px;
+  text-decoration: none;
+}
+
+.brand-logo {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #78866B;
+  color: #FFFFFF;
+  font-size: 23px;
+  font-weight: 900;
+  box-shadow: 0 5px 12px rgba(120, 134, 107, 0.2);
+}
+
+.brand-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brand-info strong {
+  color: #292D2B;
+  font-size: 18px;
+  font-weight: 850;
+  letter-spacing: -0.5px;
+}
+
+.brand-info span {
+  color: #78866B;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: #E8E7DF;
+  margin: 0 5px 24px;
+}
+
+/* Section Label */
+
+.label {
+  display: block;
+  padding: 0 11px;
+  margin: 0 0 12px;
+  color: #A0A197;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+/* Navigation */
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.navigation a,
+.store-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 46px;
+  padding: 11px 13px;
+  border-radius: 9px;
+  color: #686E67;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: all 0.22s ease;
+}
+
+.nav-icon {
+  width: 23px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  color: #858B80;
+  font-size: 19px;
+  transition: 0.2s;
+}
+
+.nav-text {
+  flex: 1;
+}
+
+/* Hover */
+
+.navigation a:hover,
+.store-link:hover {
+  background: #F4F4ED;
+  color: #65755A;
+}
+
+.navigation a:hover .nav-icon,
+.store-link:hover .nav-icon {
+  color: #78866B;
+}
+
+/* Active Link */
+
+.navigation a.active {
+  background: #E9EDE5;
+  color: #526749;
+  font-weight: 800;
+}
+
+.navigation a.active .nav-icon {
+  color: #627A59;
+}
+
+.active-indicator {
+  position: absolute;
+  right: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 5px 0 0 5px;
+  background: transparent;
+}
+
+.navigation a.active .active-indicator {
+  background: #78866B;
+}
+
+/* Bottom Section */
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 25px;
+}
+
+.store-link {
+  margin-bottom: 20px;
+}
+
+/* Admin Profile */
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 9px;
+  margin-top: 10px;
+  border-top: 1px solid #E8E7DF;
+}
+
+.profile-avatar {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #E5EDE1;
+  color: #627A59;
+  font-size: 15px;
+  font-weight: 850;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.profile-info strong {
+  color: #292D2B;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.profile-info span {
+  color: #92958B;
+  font-size: 10px;
+}
+
+.online-dot {
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #78866B;
+}
+
+/* Scrollbar */
+
+.sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: #DCDDD4;
+  border-radius: 10px;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  :host {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: auto;
+    padding: 15px;
+    border-right: none;
+    border-bottom: 1px solid #E8E7DF;
+  }
+
+  .brand {
+    padding-bottom: 13px;
+  }
+
+  .sidebar-divider,
+  .sidebar-bottom,
+  .label {
+    display: none;
+  }
+
+  .navigation {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .navigation a {
+    flex: 1 1 105px;
+    min-height: 40px;
+    padding: 9px;
+    gap: 7px;
+    font-size: 11px;
+  }
+
+  .nav-icon {
+    font-size: 16px;
+    width: 18px;
+  }
+
+  .active-indicator {
+    display: none;
+  }
+}

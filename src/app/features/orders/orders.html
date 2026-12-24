@@ -1,0 +1,113 @@
+
+<section class="orders-page">
+
+  <div class="orders-container">
+
+    <div class="page-heading">
+      <div>
+        <span class="eyebrow">YOUR ACCOUNT</span>
+        <h1>My Orders</h1>
+        <p>Track your purchases and check your order history.</p>
+      </div>
+
+      <button class="refresh-btn" (click)="loadOrders()" [disabled]="loading">
+        <span>↻</span> Refresh
+      </button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-icon">▤</span>
+        <div>
+          <small>Total Orders</small>
+          <h2>{{ totalOrders }}</h2>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-icon">◷</span>
+        <div>
+          <small>Active Orders</small>
+          <h2>{{ activeOrders }}</h2>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-icon">✓</span>
+        <div>
+          <small>Delivered</small>
+          <h2>{{ deliveredOrders }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="loading" class="state-card">
+      <div class="loader"></div>
+      <p>Loading your orders...</p>
+    </div>
+
+    <div *ngIf="!loading && message" class="state-card error-state">
+      <h3>Unable to load orders</h3>
+      <p>{{ message }}</p>
+      <button (click)="loadOrders()">Try Again</button>
+    </div>
+
+    <div *ngIf="!loading && !message && orders.length === 0"
+         class="state-card empty-state">
+      <div class="empty-icon">▤</div>
+      <h2>No orders yet</h2>
+      <p>Your purchases will appear here when you place your first order.</p>
+      <a routerLink="/products">Explore Products</a>
+    </div>
+
+    <div class="orders-list" *ngIf="!loading && orders.length > 0">
+
+      <article class="order-card" *ngFor="let o of orders">
+
+        <div class="order-top">
+          <div>
+            <span class="order-label">ORDER NUMBER</span>
+            <h3>{{ o.orderNumber }}</h3>
+            <p>{{ o.createdAt | date:'medium' }}</p>
+          </div>
+
+          <span class="status"
+                [ngClass]="getStatusClass(o.status)">
+            {{ o.status }}
+          </span>
+        </div>
+
+        <div class="order-items">
+
+          <div class="item" *ngFor="let item of o.items">
+            <div class="item-info">
+              <span class="item-name">{{ item.productName }}</span>
+              <small>Quantity: {{ item.quantity }}</small>
+            </div>
+
+            <strong>
+              {{ item.unitPrice * item.quantity | currency:'PKR':'Rs ' }}
+            </strong>
+          </div>
+
+        </div>
+
+        <div class="order-bottom">
+          <div class="payment-info">
+            <span>Payment Method</span>
+            <strong>{{ o.paymentMethod }}</strong>
+            <small>Payment Status: {{ o.paymentStatus }}</small>
+          </div>
+
+          <div class="order-total">
+            <span>Order Total</span>
+            <h2>{{ o.totalAmount | currency:'PKR':'Rs ' }}</h2>
+          </div>
+        </div>
+
+      </article>
+
+    </div>
+
+  </div>
+</section>

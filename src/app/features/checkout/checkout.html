@@ -1,0 +1,162 @@
+
+<section class="checkout-page">
+
+  <div class="checkout-wrapper">
+
+    <header class="checkout-header">
+      <span class="eyebrow">SHOPSPHERE / CHECKOUT</span>
+      <h1>Complete Your Order</h1>
+      <p>Just a few details and your order will be on its way.</p>
+    </header>
+
+    <div class="checkout-layout">
+
+      <form (ngSubmit)="placeOrder()" #checkoutForm="ngForm">
+
+        <div class="form-heading">
+          <span class="step-number">01</span>
+          <div>
+            <h2>Delivery Information</h2>
+            <p>Where should we deliver your order?</p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Shipping Address</label>
+
+          <textarea
+            id="address"
+            name="address"
+            [(ngModel)]="shippingAddress"
+            maxlength="500"
+            required
+            placeholder="House number, street, area, city..."
+            #addressInput="ngModel">
+          </textarea>
+
+          <small class="field-error"
+            *ngIf="addressInput.invalid && addressInput.touched">
+            Please enter your delivery address.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+
+          <input
+            id="phone"
+            type="tel"
+            name="phone"
+            [(ngModel)]="phoneNumber"
+            required
+            placeholder="03XXXXXXXXX"
+            autocomplete="tel">
+        </div>
+
+        <div class="form-group">
+          <label for="coupon">Coupon Code <span>OPTIONAL</span></label>
+
+          <input
+            id="coupon"
+            type="text"
+            name="coupon"
+            [(ngModel)]="couponCode"
+            placeholder="Enter your coupon code">
+        </div>
+
+        <div class="form-heading payment-heading">
+          <span class="step-number">02</span>
+          <div>
+            <h2>Payment Method</h2>
+            <p>Select your available payment method.</p>
+          </div>
+        </div>
+
+        <div class="payment-option">
+          <div class="payment-radio">
+            <input type="radio" checked disabled>
+          </div>
+
+          <div class="payment-icon">Rs</div>
+
+          <div class="payment-details">
+            <strong>Cash on Delivery</strong>
+            <p>Pay when your order arrives at your doorstep.</p>
+          </div>
+
+          <span class="selected-label">SELECTED</span>
+        </div>
+
+        <div
+          *ngIf="message"
+          class="message"
+          [class.success]="messageType === 'success'"
+          [class.error]="messageType === 'error'">
+          {{ message }}
+        </div>
+
+        <button
+          type="submit"
+          class="place-order-button"
+          [disabled]="loading || !checkoutForm.valid">
+
+          {{ loading ? 'Processing Your Order...' : 'Place My Order' }}
+
+          <span *ngIf="!loading">→</span>
+        </button>
+
+        <a routerLink="/cart" class="back-link">
+          ← Return to Shopping Cart
+        </a>
+
+      </form>
+
+      <aside class="checkout-aside">
+
+        <div class="aside-icon">✓</div>
+
+        <span class="eyebrow">SHOP WITH CONFIDENCE</span>
+
+        <h2>You're Almost There!</h2>
+
+        <p>
+          Complete your delivery information and confirm your order.
+          Our team will process it for delivery.
+        </p>
+
+        <div class="benefit">
+          <span>✓</span>
+          <div>
+            <strong>Cash on Delivery</strong>
+            <small>Pay when your parcel arrives.</small>
+          </div>
+        </div>
+
+        <div class="benefit">
+          <span>✓</span>
+          <div>
+            <strong>Order Confirmation</strong>
+            <small>Your order will be recorded after successful checkout.</small>
+          </div>
+        </div>
+
+        <div class="benefit">
+          <span>✓</span>
+          <div>
+            <strong>Delivery Information</strong>
+            <small>Provide a complete address and reachable phone number.</small>
+          </div>
+        </div>
+
+        <div class="support-note">
+          <strong>Need assistance?</strong>
+          <p>Make sure your contact details are correct before placing your order.</p>
+        </div>
+
+      </aside>
+
+    </div>
+
+  </div>
+
+</section>

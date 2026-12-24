@@ -1,0 +1,144 @@
+
+<div class="details-page">
+
+  <!-- Loading -->
+  <div class="loading" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Loading product details...</p>
+  </div>
+
+  <!-- Product Details -->
+  <main class="details" *ngIf="!loading && product">
+
+    <!-- Product Image -->
+    <div class="photo">
+
+      <img
+        [src]="image"
+        [alt]="product.name"
+        (error)="onImageError($event)"
+      />
+
+      <span
+        class="stock-badge"
+        [class.out]="product.stockQuantity <= 0">
+
+        {{ product.stockQuantity > 0 ? 'In Stock' : 'Out of Stock' }}
+
+      </span>
+
+      <span class="featured-badge" *ngIf="product.isFeatured">
+        FEATURED
+      </span>
+
+    </div>
+
+    <!-- Product Information -->
+    <div class="information">
+
+      <span class="eyebrow">
+        SHOPSPHERE / PRODUCT DETAILS
+      </span>
+
+      <h1>{{ product.name }}</h1>
+
+      <p class="description">
+        {{ product.description || 'No description available.' }}
+      </p>
+
+      <!-- Price -->
+      <div class="price">
+
+        <h2>
+          {{ finalPrice | currency:'PKR':'Rs. ' }}
+        </h2>
+
+        <del
+          *ngIf="product.discountPrice != null &&
+                 product.discountPrice < product.price">
+
+          {{ product.price | currency:'PKR':'Rs. ' }}
+
+        </del>
+
+      </div>
+
+      <!-- Product Information -->
+      <div class="product-meta">
+
+        <div>
+          <span>SKU</span>
+          <strong>{{ product.sku || 'N/A' }}</strong>
+        </div>
+
+        <div>
+          <span>Category</span>
+          <strong>{{ product.categoryName || 'Uncategorized' }}</strong>
+        </div>
+
+        <div>
+          <span>Available Stock</span>
+          <strong>{{ product.stockQuantity }}</strong>
+        </div>
+
+        <div>
+          <span>Product Status</span>
+          <strong>
+            {{ product.isActive ? 'Active' : 'Inactive' }}
+          </strong>
+        </div>
+
+      </div>
+
+      <!-- Add to Cart -->
+      <button
+        class="cart-btn"
+        [disabled]="product.stockQuantity <= 0 ||
+                   !product.isActive ||
+                   addingToCart"
+        (click)="addToCart()">
+
+        {{
+          addingToCart
+            ? 'Adding...'
+            : product.stockQuantity > 0
+              ? 'Add To Cart'
+              : 'Out of Stock'
+        }}
+
+      </button>
+
+      <!-- Message -->
+      <p
+        class="message"
+        [class.error]="messageType === 'error'"
+        *ngIf="message">
+
+        {{ message }}
+
+      </p>
+
+      <a routerLink="/products" class="back">
+        ← Back to Products
+      </a>
+
+    </div>
+
+  </main>
+
+  <!-- Error -->
+  <div class="error-state" *ngIf="!loading && !product">
+
+    <div class="error-icon">!</div>
+
+    <h2>Product Not Found</h2>
+
+    <p>{{ message || 'Unable to display this product.' }}</p>
+
+    <a routerLink="/products">
+      Back to Products
+    </a>
+
+  </div>
+
+</div>

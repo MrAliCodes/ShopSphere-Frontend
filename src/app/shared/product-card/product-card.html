@@ -1,0 +1,120 @@
+
+<article class="product-card">
+
+  <!-- Product Image -->
+
+  <a
+    [routerLink]="['/products', product.id]"
+    class="product-image">
+
+    <img
+      [src]="image"
+      [alt]="product.name"
+      loading="lazy"
+      (error)="onImageError()">
+
+    <span
+      *ngIf="product.isFeatured"
+      class="featured">
+
+      FEATURED
+
+    </span>
+
+    <span
+      *ngIf="product.discountPrice && product.discountPrice < product.price"
+      class="discount">
+
+      SALE
+
+    </span>
+
+  </a>
+
+  <!-- Product Information -->
+
+  <div class="product-info">
+
+    <span class="category">
+      {{product.category?.name || 'General Collection'}}
+    </span>
+
+    <h3>
+
+      <a [routerLink]="['/products', product.id]">
+        {{product.name}}
+      </a>
+
+    </h3>
+
+    <p class="description">
+      {{product.description}}
+    </p>
+
+    <!-- Price -->
+
+    <div class="price">
+
+      <strong>
+        {{finalPrice | currency:'PKR':'Rs. '}}
+      </strong>
+
+      <del
+        *ngIf="product.discountPrice !== null &&
+               product.discountPrice !== undefined &&
+               product.discountPrice < product.price">
+
+        {{product.price | currency:'PKR':'Rs. '}}
+
+      </del>
+
+    </div>
+
+    <!-- Stock -->
+
+    <div class="stock-row">
+
+      <span
+        class="stock-status"
+        [class.out-stock]="outOfStock">
+
+        <span class="stock-dot"></span>
+
+        {{outOfStock ? 'Out of Stock' : 'In Stock'}}
+
+      </span>
+
+    </div>
+
+    <!-- Add to Cart -->
+
+    <button
+      class="add-cart-btn"
+      [disabled]="loading || outOfStock"
+      (click)="addToCart()">
+
+      <span *ngIf="!loading && !added">
+        Add to Cart
+      </span>
+
+      <span *ngIf="loading">
+        Adding...
+      </span>
+
+      <span *ngIf="added && !loading">
+        ✓ Added
+      </span>
+
+      <span *ngIf="!loading && !outOfStock && !added">
+        →
+      </span>
+
+      <span *ngIf="outOfStock">
+        Unavailable
+      </span>
+
+    </button>
+
+  </div>
+
+</article>

@@ -1,0 +1,314 @@
+```html
+<section class="products-page">
+
+  <!-- Page Hero -->
+
+  <div class="shop-hero">
+
+    <div class="hero-content">
+
+      <span class="eyebrow">THE SHOPSPHERE COLLECTION</span>
+
+      <h1>Discover Something <span>Wonderful.</span></h1>
+
+      <p>
+        Explore our collection of quality products.
+        Find exactly what you need, all in one place.
+      </p>
+
+      <a href="#product-results" class="hero-link">
+        Explore Collection
+        <span>→</span>
+      </a>
+
+    </div>
+
+    <div class="hero-decoration">
+      <div class="decoration-circle">
+        <span>✦</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Main Content -->
+
+  <div class="shop-container">
+
+    <!-- Search and Filters -->
+
+    <section class="filter-panel">
+
+      <div class="filter-heading">
+
+        <div>
+          <span class="eyebrow">FIND YOUR FAVORITES</span>
+          <h2>Explore Products</h2>
+        </div>
+
+        <span class="product-count">
+          {{totalProducts}} Products
+        </span>
+
+      </div>
+
+      <div class="filter-grid">
+
+        <div class="field search-field">
+
+          <label>Search Products</label>
+
+          <div class="search-box">
+
+            <span>⌕</span>
+
+            <input
+              type="text"
+              [ngModel]="search"
+              (ngModelChange)="onSearchChange($event)"
+              placeholder="Search products by name..."
+              autocomplete="off">
+
+            <button
+              type="button"
+              *ngIf="search"
+              class="clear-search"
+              (click)="search = ''; onSearchChange('')">
+              ×
+            </button>
+
+          </div>
+
+        </div>
+
+        <div class="field">
+
+          <label>Category</label>
+
+          <select [(ngModel)]="categoryId">
+
+            <option [ngValue]="null">All Categories</option>
+
+            <option
+              *ngFor="let category of categories"
+              [ngValue]="category.id">
+              {{category.name}}
+            </option>
+
+          </select>
+
+        </div>
+
+        <div class="field">
+
+          <label>Minimum Price</label>
+
+          <input
+            type="number"
+            min="0"
+            [(ngModel)]="minPrice"
+            placeholder="Rs. 0">
+
+        </div>
+
+        <div class="field">
+
+          <label>Maximum Price</label>
+
+          <input
+            type="number"
+            min="0"
+            [(ngModel)]="maxPrice"
+            placeholder="Rs. 10000">
+
+        </div>
+
+        <div class="field">
+
+          <label>Sort By</label>
+
+          <select [(ngModel)]="sort">
+
+            <option value="newest">Newest First</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="name">Name</option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+      <div class="filter-actions">
+
+        <button
+          class="apply-btn"
+          (click)="applyFilters()"
+          [disabled]="loading">
+
+          <span>⌕</span>
+          Search Products
+
+        </button>
+
+        <button
+          class="reset-btn"
+          (click)="resetFilters()">
+
+          Reset Filters
+
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- Product Results -->
+
+    <section class="product-section" id="product-results">
+
+      <div class="result-heading">
+
+        <div>
+          <span class="eyebrow">OUR SELECTION</span>
+          <h2>Available Products</h2>
+        </div>
+
+        <span class="result-info">
+          Page {{page}} of {{totalPages}}
+        </span>
+
+      </div>
+
+      <!-- Loading -->
+
+      <div class="loading-state" *ngIf="loading">
+
+        <div class="loader"></div>
+
+        <p>Finding the best products for you...</p>
+
+      </div>
+
+      <!-- Error -->
+
+      <div
+        class="empty-state error-state"
+        *ngIf="!loading && errorMessage">
+
+        <span class="empty-icon">!</span>
+
+        <h3>Something went wrong</h3>
+
+        <p>{{errorMessage}}</p>
+
+        <button class="apply-btn" (click)="loadProducts()">
+          Try Again
+        </button>
+
+      </div>
+
+      <!-- Products -->
+
+      <div
+        class="product-grid"
+        *ngIf="!loading && !errorMessage && products.length > 0">
+
+        <app-product-card
+          *ngFor="let product of products"
+          [product]="product"
+          [loading]="cartLoadingId === product.id"
+          [added]="cartSuccessId === product.id"
+          (add)="addToCart($event)">
+        </app-product-card>
+
+      </div>
+
+      <!-- Product Not Available -->
+
+      <div
+        class="empty-state unavailable-state"
+        *ngIf="!loading && !errorMessage && products.length === 0">
+
+        <div class="unavailable-icon">
+          <span>⌕</span>
+        </div>
+
+        <span class="eyebrow">SHOPSPHERE COLLECTION</span>
+
+        <h3>This product is not available in ShopSphere.</h3>
+
+        <p *ngIf="search">
+          We couldn't find
+          <strong>"{{search}}"</strong>
+          in our collection.
+        </p>
+
+        <p *ngIf="!search">
+          No products are currently available with these filters.
+          Please try different filters.
+        </p>
+
+        <button
+          class="apply-btn"
+          (click)="resetFilters()">
+
+          View All Products
+
+        </button>
+
+      </div>
+
+      <!-- Pagination -->
+
+      <div
+        class="pagination"
+        *ngIf="!loading && !errorMessage && products.length > 0 && totalPages > 1">
+
+        <button
+          (click)="changePage(-1)"
+          [disabled]="page <= 1">
+
+          ← Previous
+
+        </button>
+
+        <span>{{page}} / {{totalPages}}</span>
+
+        <button
+          (click)="changePage(1)"
+          [disabled]="page >= totalPages">
+
+          Next →
+
+        </button>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- Toast Notification -->
+
+  <div
+    class="toast"
+    *ngIf="toastMessage"
+    [class.toast-success]="toastType === 'success'"
+    [class.toast-error]="toastType === 'error'">
+
+    <span class="toast-icon">
+      {{toastType === 'success' ? '✓' : '!'}}
+    </span>
+
+    <span class="toast-text">
+      {{toastMessage}}
+    </span>
+
+    <button (click)="closeToast()">×</button>
+
+  </div>
+
+</section>
+```

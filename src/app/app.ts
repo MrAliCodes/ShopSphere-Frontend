@@ -1,12 +1,51 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+
+import { Component, inject } from '@angular/core';
+import {
+  Router,
+  RouterOutlet,
+  NavigationEnd
+} from '@angular/router';
+import { filter } from 'rxjs';
+
+import { NavbarComponent } from './shared/navbar/navbar';
+import { FooterComponent } from './shared/footer/footer';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.scss',
+  standalone: true,
+  imports: [
+    RouterOutlet,
+    NavbarComponent,
+    FooterComponent
+  ],
   templateUrl: './app.html',
+  styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('shopsphere-ui');
+
+  private router = inject(Router);
+
+  isAuthPage = this.checkAuthPage(this.router.url);
+
+  constructor() {
+    this.router.events
+      .pipe(
+        filter(event => event instanceof NavigationEnd)
+      )
+      .subscribe((event: NavigationEnd) => {
+        this.isAuthPage = this.checkAuthPage(
+          event.urlAfterRedirects
+        );
+      });
+  }
+
+  private checkAuthPage(url: string): boolean {
+    const path = url.split('?')[0].split('#')[0];
+
+    return [
+      '/welcome',
+      '/login',
+      '/register'
+    ].includes(path);
+  }
 }
