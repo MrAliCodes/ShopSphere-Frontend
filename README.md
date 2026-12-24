@@ -1,63 +1,192 @@
-<<<<<<< HEAD
-# ShopsphereUi
+# 🛍️ ShopSphere – Modern E-Commerce Platform
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.4.
+**ShopSphere** is a modern, full-stack e-commerce application designed to provide a smooth and secure online shopping experience. It features a responsive Angular frontend and a powerful ASP.NET Core Web API backend.
 
-## Development server
+The platform includes customer shopping functionality, secure authentication, role-based authorization, product management, order processing, and a comprehensive admin dashboard.
 
-To start a local development server, run:
+## 🚀 Features
+
+### 👤 User Features
+- Welcome / Landing Page
+- User Registration
+- Secure User Login
+- JWT Authentication
+- Role-Based Access Control
+- Browse Products
+- Product Details
+- Shopping Cart
+- Add and Manage Cart Items
+- Place Orders
+- View Personal Orders
+- User Profile Management
+
+### 🛡️ Admin Dashboard
+- Admin Dashboard with Statistics
+- Order Management
+- Manage Users
+- Add New Products
+- Update Products
+- Delete Products
+- Category Management
+- View and Manage All Orders
+- Manage Product Inventory
+- Monitor Store Activities
+
+### 🔐 Authentication & Security
+- JWT-Based Authentication
+- Role-Based Authorization
+- Protected Routes
+- Secure API Endpoints
+- Admin and Customer Permissions
+
+### 🛒 E-Commerce Functionality
+- Product Catalog
+- Product Search and Filtering
+- Category-Based Products
+- Shopping Cart Management
+- Order Processing
+- Stock Management
+- Order Status Management
+
+## 🛠️ Technology Stack
+
+### Frontend
+- Angular 22
+- TypeScript
+- HTML5
+- CSS3
+- Bootstrap / Custom CSS
+- Angular Router
+- Angular Services
+- HTTP Client
+
+### Backend
+- ASP.NET Core Web API
+- C#
+- Entity Framework Core
+- ASP.NET Core Identity
+- JWT Authentication
+- RESTful API Architecture
+
+### Database
+- Microsoft SQL Server
+- SQL Server LocalDB
+
+### Development Tools
+- Visual Studio
+- Visual Studio Code
+- Git
+- GitHub
+- Postman
+
+## 🏗️ Project Architecture
+
+ShopSphere follows a client-server architecture:
+
+```text
+ShopSphere/
+│
+├── ShopSphere.API/
+│   ├── Controllers/
+│   ├── Models/
+│   ├── DTOs/
+│   ├── Data/
+│   ├── Services/
+│   └── Program.cs
+│
+└── shopsphere-ui/
+    ├── src/
+    │   └── app/
+    │       ├── core/
+    │       ├── shared/
+    │       ├── features/
+    │       └── models/
+    ├── public/
+    └── package.json
+```
+
+## ⚙️ Installation & Setup
+
+### 1. Clone the Frontend Repository
+
+```bash
+git clone https://github.com/MrAliCodes/ShopSphere-Frontend.git
+```
+
+### 2. Navigate to Project Folder
+
+```bash
+cd ShopSphere-Frontend
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure API URL
+
+Update your Angular environment configuration:
+
+```typescript
+export const environment = {
+  production: false,
+  apiUrl: 'https://localhost:7129/api'
+};
+```
+
+### 5. Run Angular Application
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open your browser:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```text
+http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 🔑 User Roles
 
-```bash
-ng generate --help
-```
+| Role | Permissions |
+|---|---|
+| Admin | Full access to administration, products, categories, users, and orders |
+| Customer | Browse products, manage cart, and place and view personal orders |
 
-## Building
+## 🔌 Backend Configuration
 
-To build the project run:
+The backend is built using ASP.NET Core Web API.
 
-```bash
-ng build
-```
+To run the backend:
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+1. Open the backend solution in Visual Studio.
+2. Configure the SQL Server connection string.
+3. Apply Entity Framework migrations.
+4. Run the ASP.NET Core Web API project.
+5. Configure the frontend API URL if necessary.
 
-## Running unit tests
+## 🎯 Project Goals
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+- Build a complete full-stack e-commerce application.
+- Implement secure authentication and authorization.
+- Develop a professional admin dashboard.
+- Practice real-world Angular and ASP.NET Core development.
+- Create a scalable and maintainable application architecture.
 
-```bash
-ng test
-```
+## 👨‍💻 Developer
 
-## Running end-to-end tests
+**Ali Shah**
 
-For end-to-end (e2e) testing, run:
+Full Stack Developer | Angular | ASP.NET Core Web API
 
-```bash
-ng e2e
-```
+GitHub: [@MrAliCodes](https://github.com/MrAliCodes)
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## 📄 License
 
-## Additional Resources
+This project is developed for learning and portfolio purposes.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-=======
-# ShopSphere-Frontend
->>>>>>> 804defcb88b8013c46f2f0846cb2e8fac21faf5a
+---
+
+⭐ If you find this project interesting, feel free to explore the repository!
